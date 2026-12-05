@@ -5,7 +5,7 @@ use CodeIgniter\Model;
 
 class Db_model extends Model
 {
-    public const COMPTE_PROTEGE = 'admin@example.test';
+    public const COMPTE_PROTEGE = 'gEstionnaire@qriosity.fr';
 
     public function get_all_compte()
     {
@@ -163,6 +163,6 @@ public function set_compte($saisie)
     {
         // Le trigger attribue le matricule. Le code doit pouvoir être remis au visiteur.
         return $this->db->query("INSERT INTO t_ticket_tic (cpt_id, tic_mdp, tic_vis_matr, tic_date)
-            VALUES (?, ?, '', NOW())", [$id, substr(bin2hex(random_bytes(8)), 0, 15)]);
+            VALUES (?, '', '', NOW())", [$id]);
     }
 }

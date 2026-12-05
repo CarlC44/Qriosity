@@ -8,7 +8,7 @@ Utiliser une base de démonstration distincte et des données fictives. Les deux
 | Se connecter avec le profil désactivé | Accès refusé |
 | Ouvrir la billetterie avec le compte administrateur | Réponse HTTP 403 |
 | Ouvrir les comptes avec le profil organisateur | Réponse HTTP 403 |
-| Générer deux tickets sur une base neuve | Matricules V00001 et V00002 |
+| Générer deux tickets après l’import de la démo | Matricules V01001 et V01002 |
 | Déposer un avis avec un ticket valide | Avis visible, adresse masquée dans la partie publique |
 | Réutiliser ce ticket | Deuxième avis refusé |
 | Désactiver un organisateur déjà connecté | Accès retiré à sa prochaine requête protégée |
@@ -16,12 +16,12 @@ Utiliser une base de démonstration distincte et des données fictives. Les deux
 
 ## Tester le délai sans attendre trois heures
 
-Sur la base locale uniquement, vieillir le deuxième ticket encore inutilisé puis essayer de publier un avis avec ce ticket. L’application doit signaler que le délai est dépassé.
+Sur la base locale uniquement, vieillir un ticket encore inutilisé puis essayer de publier un avis avec ce ticket. L’application doit signaler que le délai est dépassé.
 
 ```sql
 UPDATE t_ticket_tic
 SET tic_date = NOW() - INTERVAL 4 HOUR
-WHERE tic_vis_matr = 'V00002';
+WHERE tic_vis_matr = 'V01002';
 ```
 
 ## Donner un profil à un nouveau compte de démonstration
