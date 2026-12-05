@@ -110,6 +110,6 @@ La création d’un compte et celle de son profil sont distinctes : l’interfac
 Les données de démonstration ont été générées avec l’aide d’une IA (ChatGPT). Les noms des visiteurs et des comptes sont fictifs. Les noms des artistes et leurs œuvres sont réels : ils sont soumis au droit d’auteur et ne m’appartiennent pas.
 
 Les vues reprennent les modèles One Music de Colorlib et AdminLTE, dont les crédits et licences restent applicables. Le CSS a été généré avec l’aide d’une IA. Le fichier LICENSE fourni avec le framework concerne CodeIgniter.
-=======
+
 Les vues reprennent One Music de Colorlib et AdminLTE. Les crédits et licences des composants tiers restent applicables. Le fichier LICENSE fourni avec le framework concerne CodeIgniter. Les oeuvres présenté sont soumise à des droits d'auteurs et ne m'appartiennent pas . Le CSS aussi est généré par IA.
 
