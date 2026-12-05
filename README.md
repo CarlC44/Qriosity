@@ -67,7 +67,7 @@ Ouvrir [http://localhost:8080/](http://localhost:8080/). Avec Apache, définir l
 | Administrateur | `Shawn.carter@gmail.com` | `shawn@2003@` |
 | Organisateur | `k.duckworth@gmail.com` | `Kdot` |
 | Organisateur | `j.cole@gmail.com` | `j.Cole` |
-| Profil désactivé | `brentwood@gmail.com` | `Wood` |
+| Profil à désactivé | `brentwood@gmail.com` | `Wood` |
 
 Ces comptes ainsi que les noms et prenom sont fictifs et réservés à une démo locale. Ne jamais les utiliser sur un serveur exposé.
 
