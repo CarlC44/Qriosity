@@ -12,7 +12,7 @@ Les visiteurs découvrent les œuvres puis laissent un avis à l’aide d’un t
 |---|---|
 | ![Galerie des œuvres](docs/oeuvres.png) | ![Livre d’or](docs/livre.png) |
 
-[Schéma relationnel](docs/modele.png) · [Parcours de vérification](docs/verification.md)
+[Schéma relationnel](docs/modele_.png) · [Parcours de vérification](docs/verification.md)
 
 ## Parcours de démonstration
 
