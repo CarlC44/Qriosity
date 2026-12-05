@@ -1,0 +1,18 @@
+digraph Qriosity {
+graph [rankdir=LR, bgcolor="white", pad=.24, nodesep=.35, ranksep=.65, label="Qriosity     /     Relations entre les tables", labelloc=t, fontname="DejaVu Sans Bold", fontsize=17, fontcolor="#201d34"];
+node [shape=box,style="rounded,filled",fillcolor="#f1ebff",color="#6b43aa",fontname="DejaVu Sans",margin=".18,.11"];
+edge [color="#76628c",arrowsize=.7];
+"t_actualite_act" -> "t_compte_cpt" [tooltip="cpt_id"];
+"t_association" -> "t_exposant_exp" [tooltip="exp_id"];
+"t_association" -> "t_oeuvre_oeuv" [tooltip="oeuv_id"];
+"t_commentaire_com" -> "t_ticket_tic" [tooltip="tic_id"];
+"t_exposant_exp" -> "t_compte_cpt" [tooltip="cpt_id"];
+"t_oeuvre_cat" -> "t_exposant_exp" [tooltip="exp_id"];
+"t_presentation_pres" -> "t_compte_cpt" [tooltip="cpt_id"];
+"t_profil_pfl" -> "t_compte_cpt" [tooltip="cpt_id"];
+"t_reseau_res" -> "t_exposant_exp" [tooltip="exp_id"];
+"t_ticket_tic" -> "t_compte_cpt" [tooltip="cpt_id"];
+"t_ticket_tic" -> "t_visiteur_vis" [tooltip="vis_id"];
+"t_traduction" -> "t_langue_lang" [tooltip="lang_id"];
+"t_traduction" -> "t_oeuvre_oeuv" [tooltip="oeuv_id"];
+}

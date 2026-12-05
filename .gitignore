@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+/writable/*/*
+!/writable/*/index.html
+/vendor/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.bak
