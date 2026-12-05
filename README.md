@@ -69,7 +69,7 @@ Ouvrir [http://localhost:8080/](http://localhost:8080/). Avec Apache, définir l
 | Organisateur | `j.cole@gmail.com` | `j.Cole` |
 | Profil désactivé | `brentwood@gmail.com` | `Wood` |
 
-Ces comptes sont fictifs et réservés à une démo locale. Ne jamais les utiliser sur un serveur exposé.
+Ces comptes ainsi que les noms et prenom sont fictifs et réservés à une démo locale. Ne jamais les utiliser sur un serveur exposé.
 
 ### Contenu de la base de démonstration
 
