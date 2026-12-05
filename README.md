@@ -84,4 +84,4 @@ Ces accès sont publics et réservés à une démo locale. Ne jamais les utilise
 
 Cette version reprend les 30 œuvres, les 9 artistes et les visuels de l’exposition universitaire. Les comptes et les coordonnées de démonstration sont fictifs. La création d’un compte et celle de son profil sont distinctes. L’interface crée le compte seul. Pour lui ouvrir un accès, ajouter un profil actif en base selon [la procédure de vérification](docs/verification.md).
 
-Les vues reprennent One Music de Colorlib et AdminLTE. Les crédits et licences des composants tiers restent applicables. Le fichier LICENSE fourni avec le framework concerne CodeIgniter. Les oeuvres présenté sont soumise à des droits d'auteurs et ne m'appartiennent pas . Le CSS aussi est généré par IA
+Les vues reprennent One Music de Colorlib et AdminLTE. Les crédits et licences des composants tiers restent applicables. Le fichier LICENSE fourni avec le framework concerne CodeIgniter. Les oeuvres présenté sont soumise à des droits d'auteurs et ne m'appartiennent pas . Le CSS aussi est généré par IA.
