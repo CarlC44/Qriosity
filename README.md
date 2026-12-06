@@ -24,25 +24,26 @@ Les visiteurs découvrent les œuvres puis laissent un avis à l’aide d’un t
 
 ## Installation locale
 
-Prévoir PHP 8.2 ou plus récent avec les extensions intl, mbstring et mysqli, ainsi que MariaDB 10.6 ou plus récent. Le dossier `system/` contient CodeIgniter 4. Composer est facultatif pour lancer la démo. Quelques composants de l’administration sont chargés depuis un CDN.
+Prévoir PHP 8.2 ou plus récent avec les extensions intl, mbstring et mysqli, ainsi que MariaDB 10.10 ou plus récent (l'export utilise la collation `utf8mb4_uca1400_ai_ci`). Le dossier `system/` contient CodeIgniter 4. Composer est facultatif pour lancer la démo. Quelques composants de l’administration sont chargés depuis un CDN.
 
 ### 1. Créer une base vide
 
 Dans MariaDB ou phpMyAdmin, créer une base dédiée à la démo.
 
 ```sql
-CREATE DATABASE qriosity CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE qriosity CHARACTER SET utf8mb4 COLLATE utf8mb4_uca1400_ai_ci;
 ```
 
-Sélectionner cette base et importer, dans cet ordre, [schema.sql](database/schema.sql) puis [demo_data.sql](database/demo_data.sql). Le compte qui importe doit pouvoir créer les tables, les procédures, la vue, la séquence et le déclencheur. Avec le client MariaDB, depuis la racine du dépôt :
+La base doit utiliser la même collation que les tables, sinon les procédures stockées échouent.
+
+Sélectionner cette base et importer [data.sql](database/data.sql), qui contient à la fois la structure et les données de démonstration. Le compte qui importe doit pouvoir créer les tables, les procédures, la vue et les déclencheurs. Avec le client MariaDB, depuis la racine du dépôt :
 
 ```sh
 mariadb -u root -p qriosity
 ```
 
 ```sql
-SOURCE database/schema.sql;
-SOURCE database/demo_data.sql;
+SOURCE database/data.sql;
 ```
 
 ### 2. Configurer la connexion
@@ -63,35 +64,35 @@ Ouvrir [http://localhost:8080/](http://localhost:8080/). Avec Apache, définir l
 
 | Rôle | Identifiant | Mot de passe |
 |---|---|---|
-| Administrateur (compte protégé) | `gEstionnaire@qriosity.fr` | `gestionnaire123@` |
+| Administrateur | `gEstionnaire1@qriosity.fr` | `gestionnaire123@` |
 | Administrateur | `Shawn.carter@gmail.com` | `shawn@2003@` |
 | Organisateur | `k.duckworth@gmail.com` | `Kdot` |
-| Organisateur | `j.cole@gmail.com` | `j.Cole` |
-| Profil à désactivé | `brentwood@gmail.com` | `Wood` |
 
-Ces comptes ainsi que les noms et prenom sont fictifs et réservés à une démo locale. Ne jamais les utiliser sur un serveur exposé.
+Pour tester un profil désactivé, désactiver `k.duckworth@gmail.com` depuis le compte administrateur, puis essayer de se reconnecter avec lui.
+
+Ces comptes, ainsi que les noms et prénoms, sont fictifs et réservés à une démo locale. Ne jamais les utiliser sur un serveur exposé.
 
 ### Contenu de la base de démonstration
 
 | Données | Quantité |
 |---|---|
-| Œuvres (albums et singles) | 29 |
+| Œuvres (albums et singles) | 30 |
 | Artistes exposés | 9 |
-| Actualités | 11, dont 2 désactivées |
-| Visiteurs fictifs | 200 |
-| Tickets | 1 000 (`V00001` à `V01000`) |
-| Commentaires du livre d’or | 40 |
+| Actualités | 11 |
+| Visiteurs fictifs | 202 |
+| Tickets | 1 016 (`V00001` à `V01136`) |
+| Commentaires du livre d’or | 44 |
 | Langues des fiches | français et anglais |
 
-Les tickets fournis datent de septembre et octobre 2026 et ont donc expiré. Pour tester le livre d’or, générer un nouveau ticket avec un compte organisateur : il portera le matricule `V01001`.
+Les tickets fournis ont plus de trois heures et ont donc expiré. Pour tester le livre d’or, générer un nouveau ticket avec un compte organisateur : il portera le matricule `V01137`.
 
 ## Choix techniques
 
 - **MVC.** Les contrôleurs traitent les demandes, [Db_model.php](app/Models/Db_model.php) regroupe les requêtes et les vues affichent les résultats.
 - **Requêtes préparées.** Toutes les requêtes SQL passent des paramètres liés, sans concaténation.
 - **Droits.** Le [filtre d’accès](app/Filters/Acces.php) relit le profil à chaque requête protégée et vérifie le rôle (`A` administrateur, `O` organisateur). Les changements d’état passent par POST avec contrôle CSRF, et les sorties sont échappées avec `esc()`.
-- **Authentification.** Les mots de passe sont stockés sous forme d’empreinte SHA-256, calculée par MariaDB avec un suffixe commun. Le compte administrateur principal ne peut pas être désactivé.
-- **Billetterie.** Une séquence MariaDB et un déclencheur produisent les matricules de `V00001` à `V99999`. Le code temporaire est généré par PHP et reste lisible par les organisateurs pour être remis au visiteur.
+- **Authentification.** Le déclencheur `maj_compte` remplace chaque nouveau mot de passe par son empreinte SHA-256, calculée par MariaDB avec un suffixe commun. Le compte administrateur principal ne peut pas être désactivé.
+- **Billetterie.** À chaque nouveau ticket, deux déclencheurs produisent le matricule (`V0` suivi du prochain numéro) et un code temporaire de 15 caractères. Le code reste lisible par les organisateurs pour être remis au visiteur.
 - **Livre d’or.** La procédure `form_commentaire` contrôle le ticket, sa validité de trois heures et l’absence de commentaire antérieur. La clé primaire de la table des commentaires garantit un avis au maximum par ticket.
 - **Suppression.** La procédure `del_ticket` retire aussi le commentaire associé et la fiche visiteur si elle ne sert plus à aucun ticket.
 
@@ -112,4 +113,3 @@ Les données de démonstration ont été générées avec l’aide d’une IA (C
 Les vues reprennent les modèles One Music de Colorlib et AdminLTE, dont les crédits et licences restent applicables. Le CSS a été généré avec l’aide d’une IA. Le fichier LICENSE fourni avec le framework concerne CodeIgniter.
 
 Les vues reprennent One Music de Colorlib et AdminLTE. Les crédits et licences des composants tiers restent applicables. Le fichier LICENSE fourni avec le framework concerne CodeIgniter. Les oeuvres présenté sont soumise à des droits d'auteurs et ne m'appartiennent pas . Le CSS aussi est généré par IA.
-
