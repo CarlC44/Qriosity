@@ -25,11 +25,7 @@ DELIMITER $$
 --
 -- Procedures
 --
-<<<<<<< HEAD
 CREATE PROCEDURE `del_ticket` (IN `p_tic_id` INT)   BEGIN
-=======
-CREATE DEFINER=`Qriosity`@`%` PROCEDURE `del_ticket` (IN `p_tic_id` INT)   BEGIN
->>>>>>> 38a0d1bdd7ab07dd35a8d027f2942a423344d388
     DECLARE v_vis_id INT DEFAULT NULL;
 
     -- Mémoriser le visiteur avant d'effacer son ticket
@@ -53,11 +49,7 @@ CREATE DEFINER=`Qriosity`@`%` PROCEDURE `del_ticket` (IN `p_tic_id` INT)   BEGIN
       );
 END$$
 
-<<<<<<< HEAD
 CREATE PROCEDURE `form_commentaire` (IN `p_matricule` CHAR(6), IN `p_mdp` CHAR(15), IN `p_commentaire` VARCHAR(500), IN `p_email` VARCHAR(300), IN `p_prenom` VARCHAR(80), IN `p_nom` VARCHAR(80), IN `p_departement` CHAR(3), IN `pays` VARCHAR(100), OUT `res` INT)   BEGIN
-=======
-CREATE DEFINER=`Qriosity`@`%` PROCEDURE `form_commentaire` (IN `p_matricule` CHAR(6), IN `p_mdp` CHAR(15), IN `p_commentaire` VARCHAR(500), IN `p_email` VARCHAR(300), IN `p_prenom` VARCHAR(80), IN `p_nom` VARCHAR(80), IN `p_departement` CHAR(3), IN `pays` VARCHAR(100), OUT `res` INT)   BEGIN
->>>>>>> 38a0d1bdd7ab07dd35a8d027f2942a423344d388
 
     DECLARE v_tk_id INT DEFAULT NULL;
     DECLARE v_date_tk DATETIME DEFAULT NULL;
@@ -135,11 +127,7 @@ END$$
 --
 -- Functions
 --
-<<<<<<< HEAD
 CREATE FUNCTION `nb_tick` (`id` INT) RETURNS INT(11)  BEGIN
-=======
-CREATE DEFINER=`Qriosity`@`%` FUNCTION `nb_tick` (`id` INT) RETURNS INT(11)  BEGIN
->>>>>>> 38a0d1bdd7ab07dd35a8d027f2942a423344d388
 
 
 SET @NB = -1;
@@ -173,11 +161,7 @@ END IF;
 
 END$$
 
-<<<<<<< HEAD
 CREATE FUNCTION `nom_exp` (`oev` INT) RETURNS TEXT CHARSET utf8mb4 COLLATE utf8mb4_uca1400_ai_ci  BEGIN
-=======
-CREATE DEFINER=`Qriosity`@`%` FUNCTION `nom_exp` (`oev` INT) RETURNS TEXT CHARSET utf8mb4 COLLATE utf8mb4_uca1400_ai_ci  BEGIN
->>>>>>> 38a0d1bdd7ab07dd35a8d027f2942a423344d388
 
 SELECT GROUP_CONCAT(exp_nom) INTO @res FROM t_exposant_exp JOIN t_association USING (exp_id) JOIN t_oeuvre_oeuv USING (oeuv_id) WHERE oeuv_id=oev;
 
@@ -2145,11 +2129,7 @@ ALTER TABLE `t_visiteur_vis`
 --
 DROP TABLE IF EXISTS `vue_tickets`;
 
-<<<<<<< HEAD
 CREATE ALGORITHM=UNDEFINED SQL SECURITY DEFINER VIEW `vue_tickets`  AS SELECT `t_ticket_tic`.`tic_id` AS `tic_id`, `t_ticket_tic`.`tic_vis_matr` AS `tic_vis_matr`, `t_ticket_tic`.`tic_mdp` AS `tic_mdp`, `t_ticket_tic`.`tic_date` AS `tic_date`, `t_commentaire_com`.`com_texte` AS `com_texte`, `t_visiteur_vis`.`vis_nom` AS `vis_nom`, `t_visiteur_vis`.`vis_prenom` AS `vis_prenom`, `t_visiteur_vis`.`vis_email` AS `vis_email` FROM ((`t_ticket_tic` left join `t_commentaire_com` on(`t_ticket_tic`.`tic_id` = `t_commentaire_com`.`tic_id`)) left join `t_visiteur_vis` on(`t_ticket_tic`.`vis_id` = `t_visiteur_vis`.`vis_id`)) ;
-=======
-CREATE ALGORITHM=UNDEFINED DEFINER=`Qriosity`@`%` SQL SECURITY DEFINER VIEW `vue_tickets`  AS SELECT `t_ticket_tic`.`tic_id` AS `tic_id`, `t_ticket_tic`.`tic_vis_matr` AS `tic_vis_matr`, `t_ticket_tic`.`tic_mdp` AS `tic_mdp`, `t_ticket_tic`.`tic_date` AS `tic_date`, `t_commentaire_com`.`com_texte` AS `com_texte`, `t_visiteur_vis`.`vis_nom` AS `vis_nom`, `t_visiteur_vis`.`vis_prenom` AS `vis_prenom`, `t_visiteur_vis`.`vis_email` AS `vis_email` FROM ((`t_ticket_tic` left join `t_commentaire_com` on(`t_ticket_tic`.`tic_id` = `t_commentaire_com`.`tic_id`)) left join `t_visiteur_vis` on(`t_ticket_tic`.`vis_id` = `t_visiteur_vis`.`vis_id`)) ;
->>>>>>> 38a0d1bdd7ab07dd35a8d027f2942a423344d388
 
 --
 -- Constraints for dumped tables
@@ -2221,8 +2201,4 @@ COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-<<<<<<< HEAD
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-=======
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
->>>>>>> 38a0d1bdd7ab07dd35a8d027f2942a423344d388
