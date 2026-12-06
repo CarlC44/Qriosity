@@ -12,7 +12,7 @@ Les visiteurs découvrent les œuvres puis laissent un avis à l’aide d’un t
 |---|---|
 | ![Galerie des œuvres](docs/oeuvres.png) | ![Livre d’or](docs/livre.png) |
 
-[Schéma relationnel](docs/modele.png) · [Parcours de vérification](docs/verification.md)
+[Schéma relationnel](docs/modele_.png) · [Parcours de vérification](docs/verification.md)
 
 ## Parcours de démonstration
 
@@ -67,9 +67,9 @@ Ouvrir [http://localhost:8080/](http://localhost:8080/). Avec Apache, définir l
 | Administrateur | `Shawn.carter@gmail.com` | `shawn@2003@` |
 | Organisateur | `k.duckworth@gmail.com` | `Kdot` |
 | Organisateur | `j.cole@gmail.com` | `j.Cole` |
-| Profil désactivé | `brentwood@gmail.com` | `Wood` |
+| Profil à désactivé | `brentwood@gmail.com` | `Wood` |
 
-Ces comptes sont fictifs et réservés à une démo locale. Ne jamais les utiliser sur un serveur exposé.
+Ces comptes ainsi que les noms et prenom sont fictifs et réservés à une démo locale. Ne jamais les utiliser sur un serveur exposé.
 
 ### Contenu de la base de démonstration
 
@@ -95,7 +95,7 @@ Les tickets fournis datent de septembre et octobre 2026 et ont donc expiré. Pou
 - **Livre d’or.** La procédure `form_commentaire` contrôle le ticket, sa validité de trois heures et l’absence de commentaire antérieur. La clé primaire de la table des commentaires garantit un avis au maximum par ticket.
 - **Suppression.** La procédure `del_ticket` retire aussi le commentaire associé et la fiche visiteur si elle ne sert plus à aucun ticket.
 
-![Relations entre les tables. Chaque flèche va vers la table référencée.](docs/modele.png)
+![Relations entre les tables. Chaque flèche va vers la table référencée.](docs/modele_.png)
 
 ## Pistes d’amélioration
 
